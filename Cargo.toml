@@ -25,4 +25,4 @@ tokio = { version = "1", features = ["rt", "macros", "net", "time", "sync", "sig
 lto = true
 codegen-units = 1
 strip = true
-opt-level = "2"
+opt-level = 2
