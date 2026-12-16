@@ -1,0 +1,28 @@
+[package]
+name = "danmu-lite"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+brotli = "9.1.5"
+bytes = "1.12.2"
+encoding_rs = "0.8.44"
+flate2 = "1.1.11"
+getrandom = "0.3"
+hmac = "0.13.0"
+http-body-util = "0.1.5"
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1.22", features = ["tokio"] }
+md-5 = "0.11.0"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-native-roots", "rustls-tls-webpki-roots", "gzip", "brotli", "deflate", "http2", "hickory-dns"] }
+rquickjs = { version = "0.15", features = ["futures"] }
+sha1 = "0.11.0"
+sha2 = "0.11.3"
+sm3 = "0.5.0"
+tokio = { version = "1", features = ["rt", "macros", "net", "time", "sync", "signal"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = "2"
